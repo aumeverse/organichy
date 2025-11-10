@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ORGANICHY - India's Freshest Peanut Butter. Roasted, packed, and shipped from Moradabad within 48 hours. No preservatives, just pure taste.">
+    <title>ORGANICHY | India's Freshest Peanut Butter</title>
+    
+    <!-- Preload Critical Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS Reset & Variables --- */
+        :root {
+            --primary: #8B4513;    /* Warm Brown */
+            --secondary: #F4A460;  /* Sandy Brown */
+            --accent: #228B22;     /* Forest Green */
+            --dark: #2C1810;       /* Deep Brown */
+            --light: #FFF8DC;      /* Cornsilk */
+            --white: #FFFFFF;
+            --gray-100: #f3f4f6;
+            --gray-300: #d1d5db;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+
+        .handwritten {
+            font-family: 'Dancing Script', cursive;
+            color: var(--accent);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* Improved mobile spacing */
+        section {
+            padding: 60px 0; /* Slightly more breathing room on mobile */
+        }
+
+        @media (min-width: 768px) {
+            section { padding: 100px 0; }
+            .container { width: 90%; }
+        }
+        
+        @media (max-width: 767px) {
+             /* Slightly wider container on small mobile for better use of space */
+            .container { width: 92%; }
+        }
+
+        /* --- Utilities & Animations --- */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -10px rgba(139, 69, 19, 0.5);
+            background-color: var(--dark);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(34, 139, 34, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(34, 139, 34, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 139, 34, 0); }
+        }
+
+        .text-center { text-align: center; }
+        .text-accent { color: var(--accent); }
+        .text-primary { color: var(--primary); }
+        .mb-4 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 3rem; }
+
+        /* Scroll Animations */
+        .hidden-left { opacity: 0; transform: translateX(-50px); transition: all 1s ease; }
+        .hidden-right { opacity: 0; transform: translateX(50px); transition: all 1s ease; }
+        .hidden-up { opacity: 0; transform: translateY(50px); transition: all 1s ease; }
+        .show { opacity: 1; transform: translateX(0) translateY(0); }
+
+        /* --- Header/Nav --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95); /* Slightly more opaque for better mobile read */
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.4rem; /* Slightly smaller on mobile for fit */
+            color: var(--primary);
+            letter-spacing: -1px;
+            text-decoration: none;
+        }
+        @media (min-width: 768px) { .logo { font-size: 1.5rem; } }
+
+        .logo span { color: var(--accent); }
+
+        /* --- Hero Section --- */
+        #hero {
+            min-height: 95vh;
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            position: relative;
+            padding-top: 80px; 
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            z-index: 2;
+            /* MOVED DOWN: Added padding-top to push content visually lower */
+            padding-top: 10vh; 
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 9vw, 5.5rem); /* Slightly larger clamp base */
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            color: var(--white);
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            font-weight: 500;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            padding: 0 1rem; /* Prevent edge-to-edge on small screens */
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem; /* tighter gap on mobile */
+            margin-top: 4rem;
+            flex-wrap: wrap;
+        }
+        @media (min-width: 768px) {
+             .trust-badges { gap: 2rem; }
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            font-size: 0.85rem; /* improved mobile fit */
+            white-space: nowrap; /* prevent awkward breaks within badges */
+        }
+        @media (min-width: 768px) {
+             .badge { font-size: 1rem; }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* --- Story Section --- */
+        .story-block {
+            display: grid;
+            gap: 2rem; /* Tighter gap on mobile */
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        @media (min-width: 768px) {
+            .story-block { grid-template-columns: 1fr 1fr; gap: 4rem; margin-bottom: 6rem; }
+            .story-block.text-only {
+                display: block;
+                text-align: center;
+                max-width: 800px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        .story-img {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4/3;
+            object-fit: cover;
+        }
+
+        .story-img.rounded-natural {
+            aspect-ratio: auto;
+            max-height: 500px;
+            object-fit: contain;
+            max-width: 100%;
+            margin: 0 auto;
+            display: block;
+        }
+        @media(min-width: 768px) {
+             .story-img.rounded-natural { max-width: 400px; }
+        }
+
+        .story-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        /* --- Process Banner (New Feature) --- */
+        .process-banner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap; /* Allows nice wrapping on very small screens if needed */
+            gap: 0.8rem;
+            margin-bottom: 3rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.1rem, 4vw, 2.2rem);
+            text-transform: uppercase;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .process-step {
+            display: inline-block;
+            transition: transform 0.3s ease, color 0.3s ease;
+            cursor: default;
+        }
+
+        .process-step:hover {
+            transform: scale(1.1) rotate(-2deg);
+            color: var(--accent);
+        }
+
+        .process-arrow {
+            color: var(--secondary);
+            opacity: 0.7;
+        }
+
+        .process-guarantee {
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px; /* Pill shape */
+            transform: rotate(-3deg);
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(34, 139, 34, 0.3);
+            font-size: 0.6em; /* Relative to parent font size */
+            vertical-align: middle;
+            margin-left: 0.5rem;
+            white-space: nowrap;
+        }
+
+        /* --- Product Showcase --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-card.selected {
+            border-color: var(--accent);
+        }
+
+        .product-card.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-bottom-right-radius: var(--radius);
+            z-index: 1;
+        }
+
+        .product-img {
+            width: 100%;
+            max-width: 200px;
+            margin: 2rem auto 1rem;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .quantity-selector {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: auto;
+        }
+
+        .qty-btn {
+            width: 40px; /* Larger touch target for mobile */
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--gray-300);
+            background: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .qty-display {
+            font-weight: 700;
+            font-size: 1.2rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        .order-product-btn {
+            display: none;
+            margin-top: 1rem;
+            padding: 12px 20px; /* Slightly taller for better touch */
+            font-size: 0.9rem;
+            background-color: var(--accent);
+            animation: fadeIn 0.3s ease;
+            width: 100%; /* Full width button on mobile looks better */
+        }
+        @media (min-width: 768px) {
+             .order-product-btn { width: auto; }
+        }
+
+        .order-product-btn:hover {
+            background-color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Why Us Icons --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+        @media(min-width: 768px) {
+             .features-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 1rem;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: scale(1.05);
+            background: var(--white);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Vision Section --- */
+        #vision {
+            background: var(--dark);
+            color: var(--light);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #vision::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0yMCAyMGgtMTB2LTEwaDEwek0zMCAzMGgtMTB2LTEwaDEweiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==');
+            opacity: 0.05;
+        }
+
+        .vision-quote {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            line-height: 1.4;
+        }
+
+        /* --- Order Section --- */
+        #order {
+            background: var(--white);
+        }
+
+        .order-container {
+            display: grid;
+            gap: 3rem;
+        }
+
+        @media (min-width: 992px) {
+            .order-container { grid-template-columns: 1fr 1.5fr; gap: 4rem; }
+        }
+
+        .cart-summary {
+            background: var(--gray-100);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            height: fit-content;
+            position: relative;
+        }
+        @media(min-width: 992px) {
+            .cart-summary { position: sticky; top: 100px; padding: 2rem; }
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-300);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 2rem 0;
+            color: #999;
+            font-style: italic;
+        }
+
+        .order-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .form-group { display: grid; gap: 0.5rem; }
+        
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 16px; /* Larger touch targets */
+            border: 2px solid var(--gray-300);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem; /* Prevents zoom on iOS inputs */
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .whatsapp-btn {
+            background: #25D366; /* WhatsApp Green */
+            width: 100%;
+            padding: 1.2rem 1rem; /* Taller button for mobile */
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+         @media(min-width: 768px) {
+             .whatsapp-btn { font-size: 1.2rem; gap: 1rem; padding: 1rem; }
+        }
+
+        .whatsapp-btn:hover {
+            background: #1fad53;
+            box-shadow: 0 10px 20px -10px rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp-btn:disabled {
+            background: var(--gray-300);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* --- Toast Notifications --- */
+        #toast-container {
+            position: fixed;
+            top: 70px; /* Adjusted for mobile nav */
+            right: 10px;
+            left: 10px; /* Full width on mobile */
+            z-index: 9999;
+            pointer-events: none; /* Allows clicking through if needed */
+        }
+        @media(min-width: 768px) {
+             #toast-container { top: 80px; left: auto; right: 20px; width: auto; }
+        }
+
+        .toast {
+            background: var(--dark);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+            pointer-events: auto;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            to { opacity: 0; }
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--dark);
+            color: var(--light);
+            padding: 5rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Stack on mobile */
+            gap: 3rem;
+            margin-bottom: 3rem;
+            text-align: center; /* Center align on mobile */
+        }
+        @media(min-width: 768px) {
+             .footer-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); text-align: left; }
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover { color: var(--secondary); }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+            line-height: 1.8;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">ORGANIC<span>HY</span></a>
+            <a href="#order" class="btn btn-pulse">Order Now</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container hero-content hidden-up">
+            <h1 class="hero-title">ORGANIC<span class="text-accent">HY</span></h1>
+            <p class="hero-subtitle">From Moradabad's Kitchen to Your Table in 48 Hours.<br>India's Freshest Peanut Butter Brand.</p>
+            
+            <div class="hero-buttons">
+                <a href="#products" class="btn">Taste Real Freshness</a>
+                <a href="#story" class="btn btn-secondary">Our Story</a>
+            </div>
+
+            <div class="trust-badges">
+                <div class="badge">🌱 Made Fresh</div>
+                <div class="badge">🚫 No Chemicals</div>
+                <div class="badge">⚡ 48-Hour Promise</div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story">
+        <div class="container">
+            <!-- Block 1 -->
+            <div class="story-block">
+                <div class="story-text hidden-left">
+                    <div class="story-icon">🌱</div>
+                    <h2>A Dream Takes Root</h2>
+                    <p class="mb-4">It started with a simple question in a small Moradabad kitchen: <em>Why does "fresh" peanut butter taste months old?</em></p>
+                    <p>We decided to change that. ORGANICHY isn't factory-made; it's kitchen-crafted. We roast only when you order, ensuring what lands on your spoon is as real as it gets.</p>
+                </div>
+                <div class="story-visual hidden-right">
+                    <img src="https://i.ibb.co/gBLM0Ns/Whats-App-Image-2025-11-10-at-19-18-05-e4fe1172.jpg" alt="Our Founder" class="story-img rounded-natural">
+                </div>
+            </div>
+
+            <!-- Block 2 (Centered Text Only) -->
+            <div class="story-block text-only hidden-up">
+                <div class="story-text">
+                    <div class="story-icon">🔥</div>
+                    <h2>The Spark of Freshness</h2>
+                    <p class="mb-4">Store-bought brands sit in warehouses for months. We don't have warehouses. We have a roaster and a promise.</p>
+                    <h4 class="text-primary">The ORGANICHY Difference:</h4>
+                    <ul style="display: inline-block; text-align: left; margin-top: 1rem;">
+                        <li><strike style="opacity: 0.6">Months old stock</strike> → <strong>Roasted today</strong></li>
+                        <li><strike style="opacity: 0.6">Added oils</strike> → <strong>Natural peanut oils only</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase -->
+    <section id="products" style="background: var(--gray-100);">
+        <div class="container">
+            <!-- New Interactive Process Banner -->
+            <div class="process-banner hidden-up">
+                <span class="process-step">Roast</span>
+                <span class="process-arrow">→</span>
+                <span class="process-step">Pack</span>
+                <span class="process-arrow">→</span>
+                <span class="process-step">Ship</span>
+                <span class="process-guarantee">within 48 Hours</span>
+            </div>
+
+            <div class="text-center mb-8 hidden-up">
+                <h4 class="handwritten text-accent" style="font-size: 2rem;">Handcrafted for you</h4>
+                <h2>Choose Your Freshness</h2>
+                <p>Select quantity to add to your fresh cart.</p>
+            </div>
+
+            <div class="product-grid">
+                <!-- Product 1: Choco Smooth -->
+                <div class="product-card hidden-up" data-id="choco-smooth" data-name="Chocolate PB Smooth">
+                    <span class="product-badge">Bestseller</span>
+                    <img src="https://i.ibb.co/k2jCbgZp/4ad17b85-31db-478a-8d89-7d8b1a82a497.png" alt="Chocolate Peanut Butter Smooth" class="product-img">
+                    <h3 class="product-title">Chocolate Smooth</h3>
+                    <p class="product-desc">90% roasted peanuts, 10% real chocolate. No palm oil.</p>
+                    <div class="quantity-selector">
+                        <button class="qty-btn minus">-</button>
+                        <span class="qty-display">0</span>
+                        <button class="qty-btn plus">+</button>
+                    </div>
+                    <a href="#order" class="btn order-product-btn">Order Now</a>
+                </div>
+
+                <!-- Product 2: Natural Smooth -->
+                <div class="product-card hidden-up" data-id="natural-smooth" data-name="100% Natural Smooth">
+                    <span class="product-badge" style="background: var(--accent); color: white;">Purest</span>
+                    <img src="https://i.ibb.co/gNvxJ3Q/6fb3c041-fb81-418b-9bba-189f570d83de.png" alt="Natural Peanut Butter Smooth" class="product-img">
+                    <h3 class="product-title">100% Natural Smooth</h3>
+                    <p class="product-desc">Just roasted peanuts. Nothing else. Unsweetened.</p>
+                    <div class="quantity-selector">
+                        <button class="qty-btn minus">-</button>
+                        <span class="qty-display">0</span>
+                        <button class="qty-btn plus">+</button>
+                    </div>
+                    <a href="#order" class="btn order-product-btn">Order Now</a>
+                </div>
+
+                <!-- Product 3: Choco Crunchy -->
+                <div class="product-card hidden-up" data-id="choco-crunchy" data-name="Chocolate PB Crunchy">
+                    <img src="https://i.ibb.co/cK8vh8F7/d45f797b-c884-408d-b5dd-a34998f69031.png" alt="Chocolate Peanut Butter Crunchy" class="product-img">
+                    <h3 class="product-title">Chocolate Crunchy</h3>
+                    <p class="product-desc">Rich chocolate taste with satisfying peanut crunch.</p>
+                    <div class="quantity-selector">
+                        <button class="qty-btn minus">-</button>
+                        <span class="qty-display">0</span>
+                        <button class="qty-btn plus">+</button>
+                    </div>
+                    <a href="#order" class="btn order-product-btn">Order Now</a>
+                </div>
+
+                <!-- Product 4: Natural Crunchy -->
+                <div class="product-card hidden-up" data-id="natural-crunchy" data-name="100% Natural Crunchy">
+                    <img src="https://i.ibb.co/KjYyq8n1/ccc.png" alt="Natural Peanut Butter Crunchy" class="product-img">
+                    <h3 class="product-title">100% Natural Crunchy</h3>
+                    <p class="product-desc">Classic texture, zero additives, pure protein kick.</p>
+                    <div class="quantity-selector">
+                        <button class="qty-btn minus">-</button>
+                        <span class="qty-display">0</span>
+                        <button class="qty-btn plus">+</button>
+                    </div>
+                    <a href="#order" class="btn order-product-btn">Order Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Organichy -->
+    <section id="why-us">
+        <div class="container">
+            <div class="text-center mb-8">
+                <h2>Why ORGANICHY?</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card hidden-up">
+                    <div class="feature-icon">⚡</div>
+                    <h3>48-Hour Fresh</h3>
+                    <p>Roasted and shipped within 2 days of your order.</p>
+                </div>
+                <div class="feature-card hidden-up" style="transition-delay: 0.1s">
+                    <div class="feature-icon">🚫</div>
+                    <h3>No Chemicals</h3>
+                    <p>Zero preservatives, stabilizers, or palm oil.</p>
+                </div>
+                <div class="feature-card hidden-up" style="transition-delay: 0.2s">
+                    <div class="feature-icon">🥜</div>
+                    <h3>Pure Ingredients</h3>
+                    <p>Just top-grade peanuts (and real chocolate).</p>
+                </div>
+                <div class="feature-card hidden-up" style="transition-delay: 0.3s">
+                    <div class="feature-icon">🏠</div>
+                    <h3>Small Batch</h3>
+                    <p>Handmade with love in Moradabad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section id="vision">
+        <div class="container hidden-up">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">💡</div>
+            <p class="vision-quote">"ORGANICHY aims to become India's Freshest Peanut Butter Brand, showing the world that freshness isn't just a label — it's a promise."</p>
+            <p style="opacity: 0.8;">#Organichy | Roast • Pack • Ship — All in 48 Hours</p>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order">
+        <div class="container">
+            <div class="text-center mb-8">
+                <h2 style="color: var(--accent)">Final Step: Get It Fresh</h2>
+                <p>Review your fresh cart and tell us where to ship it.</p>
+            </div>
+
+            <div class="order-container">
+                <!-- Cart Summary (Left on Desktop) -->
+                <div class="cart-summary hidden-left">
+                    <h3>🥜 Your Fresh Cart</h3>
+                    <div id="cart-items">
+                        <!-- Populated by JS -->
+                        <div class="cart-empty">Your cart is empty.<br>Select products above!</div>
+                    </div>
+                    <div style="margin-top: 2rem; padding-top: 1rem; border-top: 2px dashed var(--gray-300);">
+                        <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1.2rem;">
+                            <span>Total Jars:</span>
+                            <span id="total-jars">0</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--accent); margin-top: 0.5rem;">⚡ Estimated Delivery: 48-72 Hours</p>
+                    </div>
+                </div>
+
+                <!-- Order Form (Right on Desktop) -->
+                <div class="hidden-right">
+                    <h3 class="mb-4">Delivery Details</h3>
+                    <form id="orderForm" class="order-form" onsubmit="event.preventDefault();">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="name" placeholder="e.g., Rahul Sharma" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number (WhatsApp preferred) *</label>
+                            <input type="tel" id="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Complete Address *</label>
+                            <textarea id="address" rows="3" placeholder="House No, Street, Landmark" required></textarea>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label>City *</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Pincode *</label>
+                                <input type="text" id="pincode" pattern="[0-9]{6}" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Additional Notes (Optional)</label>
+                            <textarea id="notes" rows="2" placeholder="Any special instructions?"></textarea>
+                        </div>
+
+                        <button type="button" id="place-order-btn" class="btn whatsapp-btn btn-pulse" disabled onclick="submitOrder()">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                            </svg>
+                            Place Order via WhatsApp
+                        </button>
+                        <p class="text-center" style="font-size: 0.85rem; opacity: 0.7; margin-top: 1rem;">
+                            <span style="display: inline-block; margin-right: 5px;">🔒</span>
+                            Secure ordering. You'll review the message before sending.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Movement -->
+    <section style="background: linear-gradient(135deg, var(--dark), var(--accent)); color: white; text-align: center;">
+        <div class="container hidden-up">
+            <h2 style="color: white;">Join the Movement 🚀</h2>
+            <p style="max-width: 600px; margin: 1rem auto 3rem; opacity: 0.9;">
+                From a small kitchen in Moradabad to plates across India — this is just the beginning. Taste the Freshness. Feel the Hustle.
+            </p>
+            <!-- Updated Instagram Link -->
+            <a href="https://www.instagram.com/organichy_pb/" target="_blank" class="btn" style="background: white; color: var(--dark);">Follow @organichy</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="logo" style="color: white;">ORGANIC<span style="color: var(--secondary)">HY</span></a>
+                    <p style="margin-top: 1rem; opacity: 0.7;">India's Freshest Peanut Butter.<br>Moradabad, UP.</p>
+                </div>
+                <div class="footer-links">
+                    <h4 style="color: white; margin-bottom: 1.5rem;">Quick Links</h4>
+                    <a href="#story">Our Story</a>
+                    <a href="#products">Products</a>
+                    <a href="#order">Order Now</a>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 1.5rem;">Contact</h4>
+                    <p style="opacity: 0.7; margin-bottom: 0.5rem;">WhatsApp Support Available</p>
+                    <p style="opacity: 0.7;">Email: hello@organichy.in</p>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 ORGANICHY. Made with ❤️ in Moradabad.
+                <br>Website designed by ❤️ Aumeverse
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- JavaScript -->
+    <script>
+        /* --- Configuration --- */
+        // IMPORTANT: Replace with actual 10-12 digit number (e.g., 919876543210)
+        const WHATSAPP_NUMBER = '917417448941'; 
+
+        /* --- State Management --- */
+        // Cart structure: { 'product-id': quantity }
+        let cart = {};
+        const productsDB = {
+            'choco-smooth': 'Chocolate Smooth',
+            'choco-crunchy': 'Chocolate Crunchy',
+            'natural-smooth': 'Natural Smooth',
+            'natural-crunchy': 'Natural Crunchy'
+        };
+
+        /* --- DOM Elements --- */
+        const cartItemsEl = document.getElementById('cart-items');
+        const totalJarsEl = document.getElementById('total-jars');
+        const placeOrderBtn = document.getElementById('place-order-btn');
+
+        /* --- Observer for Animations --- */
+        const observerOptions = { threshold: 0.2, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target); // Run once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.hidden-up, .hidden-left, .hidden-right').forEach(el => observer.observe(el));
+
+        /* --- Cart Functions --- */
+        function updateCartUI() {
+            // 1. Update Product Cards & Order Buttons
+            document.querySelectorAll('.product-card').forEach(card => {
+                const id = card.dataset.id;
+                const qty = cart[id] || 0;
+                card.querySelector('.qty-display').textContent = qty;
+                const orderBtn = card.querySelector('.order-product-btn');
+
+                if (qty > 0) {
+                    card.classList.add('selected');
+                    orderBtn.style.display = 'inline-block';
+                } else {
+                    card.classList.remove('selected');
+                    orderBtn.style.display = 'none';
+                }
+            });
+
+            // 2. Update Cart Summary in Order Section
+            cartItemsEl.innerHTML = '';
+            let totalQty = 0;
+            let hasItems = false;
+
+            for (const [id, qty] of Object.entries(cart)) {
+                if (qty > 0) {
+                    hasItems = true;
+                    totalQty += qty;
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'cart-item';
+                    itemEl.innerHTML = `
+                        <span style="font-weight: 500;">${productsDB[id]}</span>
+                        <span>x <strong>${qty}</strong></span>
+                    `;
+                    cartItemsEl.appendChild(itemEl);
+                }
+            }
+
+            if (!hasItems) {
+                cartItemsEl.innerHTML = '<div class="cart-empty">Your cart is empty.<br>Select products above!</div>';
+            }
+
+            totalJarsEl.textContent = totalQty;
+            placeOrderBtn.disabled = !hasItems;
+        }
+
+        function showToast(message, isSuccess = true) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<span>${isSuccess ? '✅' : '⚠️'}</span> ${message}`;
+            document.getElementById('toast-container').appendChild(toast);
+            setTimeout(() => toast.remove(), 3000); // Matches animation duration
+        }
+
+        /* --- Event Listeners --- */
+        // Handle Quantity Buttons using Delegation
+        document.querySelector('.product-grid').addEventListener('click', (e) => {
+            if (e.target.classList.contains('qty-btn')) {
+                const card = e.target.closest('.product-card');
+                const id = card.dataset.id;
+                const isPlus = e.target.classList.contains('plus');
+                
+                if (!cart[id]) cart[id] = 0;
+                
+                if (isPlus) {
+                    cart[id]++;
+                    showToast(`Added ${productsDB[id]}`, true);
+                } else if (cart[id] > 0) {
+                    cart[id]--;
+                }
+
+                updateCartUI();
+            }
+        });
+
+        /* --- WhatsApp Order Submission --- */
+        function submitOrder() {
+            // 1. Validate Form
+            const form = document.getElementById('orderForm');
+            if (!form.checkValidity()) {
+                showToast('Please fill all required details!', false);
+                form.reportValidity();
+                return;
+            }
+
+            // 2. Gather Data
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const city = document.getElementById('city').value.trim();
+            const pincode = document.getElementById('pincode').value.trim();
+            const notes = document.getElementById('notes').value.trim();
+
+            // 3. Construct Message
+            let productList = '';
+            for (const [id, qty] of Object.entries(cart)) {
+                if (qty > 0) {
+                    productList += `• ${productsDB[id]} (${qty}x)%0a`;
+                }
+            }
+
+            const message = 
+`🥜 *NEW ORGANICHY ORDER* 🥜%0a
+*Selected Products:*%0a${productList}
+*Customer Details:*%0aName: ${name}%0aPhone: ${phone}%0aAddress: ${address}%0aCity: ${city}%0aPincode: ${pincode}%0a${notes ? `Notes: ${notes}%0a` : ''}
+_Order placed via Website_`;
+
+            // 4. Redirect
+            placeOrderBtn.innerHTML = 'Opening WhatsApp...';
+            setTimeout(() => {
+                window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank');
+                placeOrderBtn.innerHTML = 'Place Order via WhatsApp'; // Reset button text
+            }, 1500);
+        }
+
+        // Initial render
+        updateCartUI();
+
+    </script>
+</body>
+</html>
